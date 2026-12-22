@@ -125,3 +125,9 @@ h1{font-size:clamp(38px,6.4vw,68px);letter-spacing:-.01em}
 .sub-banner b{font-size:15px}
 .sub-banner .subscribe{padding:9px 18px;font-size:13px}
 .sub-banner button{background:none;border:0;color:var(--mut);cursor:pointer;font-size:18px}
+.c-ananta{background:linear-gradient(135deg,#0b1e3a,#155e9c 55%,#ff4d8d)}
+.c-sth{background:linear-gradient(135deg,#1a1207,#6b4a12 55%,#b91c1c)}
+.c-metro{background:linear-gradient(135deg,#0a0f0a,#2f3b2a 55%,#8a6d1f)}
+.c-tr{background:linear-gradient(135deg,#06231f,#0f766e 55%,#d97706)}
+.c-p4{background:linear-gradient(135deg,#1e1b02,#a16207 55%,#facc15)}
+.c-fable{background:linear-gradient(135deg,#12260f,#3f7a2e 55%,#eab308)}
