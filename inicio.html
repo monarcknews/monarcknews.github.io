@@ -4,6 +4,7 @@
 <title>Monarck — Pra onde você quer ir?</title>
 <meta name="description" content="Portal Monarck: notícias de games, Play com jogos, filmes, séries e animes grátis, loja, achados e o canal @Monarck no YouTube. Escolha pra onde ir.">
 <meta name="theme-color" content="#0b0b10">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="play/icon-192.png">
 <link rel="apple-touch-icon" href="play/apple-touch-icon.png">
 <style>
@@ -83,6 +84,7 @@ footer b{color:#fff}
 </a>
 </nav>
 </main>
+<p style="position:relative;z-index:1;margin-top:22px"><button id="btnInstalar" type="button" style="display:none;background:#ffb400;color:#111;border:0;border-radius:999px;padding:13px 26px;font-size:16px;font-weight:900;cursor:pointer">⬇ Instalar aplicativo</button></p>
 <footer>Eu sou o <b>Monarck</b>, e te espero nos campos de batalha.</footer>
 <script>
 // Navegação por setas do controle/teclado entre os tiles
@@ -99,5 +101,11 @@ document.addEventListener('keydown',e=>{
   if(j!==null){e.preventDefault();tiles[j].focus()}
 });
 tiles[0].focus({preventScroll:true});
+</script>
+<script>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+let conviteInstalar=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();conviteInstalar=e;const b=document.getElementById('btnInstalar');if(b)b.style.display='inline-block';});
+document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('btnInstalar');if(b)b.addEventListener('click',async()=>{if(!conviteInstalar)return;conviteInstalar.prompt();await conviteInstalar.userChoice;conviteInstalar=null;b.style.display='none';});});
 </script>
 </body></html>

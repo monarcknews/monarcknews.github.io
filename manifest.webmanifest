@@ -1,0 +1,22 @@
+{
+  "name": "Monarck",
+  "short_name": "Monarck",
+  "description": "Canal @Monarck, notícias de games, Play com jogos e filmes grátis, loja e achados. Tudo num lugar só.",
+  "lang": "pt-BR",
+  "start_url": "/inicio.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0b10",
+  "theme_color": "#0b0b10",
+  "icons": [
+    { "src": "/play/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/play/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/play/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Monarck Play", "url": "/play/", "icons": [{ "src": "/play/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Notícias", "url": "/index.html", "icons": [{ "src": "/play/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Achados", "url": "/achados.html", "icons": [{ "src": "/play/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
