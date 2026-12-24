@@ -12,8 +12,8 @@
    a chave "service_role".
    O que o login libera no futuro: comentar nas postagens, salvar
    favoritos e receber aviso de lançamento. Por enquanto: tela e estrutura. */
-const SUPABASE_URL = "";       // <-- colar a Project URL aqui
-const SUPABASE_ANON_KEY = "";  // <-- colar a chave anon public aqui
+const SUPABASE_URL = "https://zckmfyqrjtakooruohdg.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_N_uFgBzq7dOzq4YT0IsuSQ_eSDPijHf"; // chave pública (publishable)
 
 const base = location.pathname.includes("/posts/") ? "../" : "";
 let sb = null;
@@ -30,6 +30,8 @@ async function supabaseClient() {
   sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
   return sb;
 }
+/* Pra página entrar.html (login por QR) reaproveitar o mesmo cliente */
+window.MonarckAuth = { client: supabaseClient, url: SUPABASE_URL };
 
 function esc(t) { const d = document.createElement("div"); d.textContent = t || ""; return d.innerHTML; }
 
@@ -40,7 +42,19 @@ async function renderAuthArea() {
   const client = await supabaseClient().catch(() => null);
   const user = client ? (await client.auth.getUser()).data.user : null;
   if (!user) {
-    area.innerHTML = `<a class="login-btn" href="${base}login.html">Entrar</a>`;
+    /* Login feito pelo QR da TV fica guardado neste aparelho */
+    const tvEmail = localStorage.getItem("monarck-tv-email");
+    if (tvEmail) {
+      area.innerHTML = `<span class="user-chip"><span class="user-ini">${esc(tvEmail[0].toUpperCase())}</span><b>${esc(tvEmail)}</b></span>
+        <a class="login-btn" href="#" id="sair-tv">Sair</a>`;
+      document.getElementById("sair-tv").onclick = e => {
+        e.preventDefault();
+        localStorage.removeItem("monarck-tv-email");
+        location.reload();
+      };
+      return;
+    }
+    area.innerHTML = `<a class="login-btn" href="${base}entrar.html">Entrar</a>`;
     return;
   }
   const nome = user.user_metadata?.full_name || user.user_metadata?.name || user.email;
