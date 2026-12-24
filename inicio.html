@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monarck — Pra onde você quer ir?</title>
+<meta name="description" content="Portal Monarck: notícias de games, Play com jogos, filmes, séries e animes grátis, loja, achados e o canal @Monarck no YouTube. Escolha pra onde ir.">
+<meta name="theme-color" content="#0b0b10">
+<link rel="icon" href="play/icon-192.png">
+<link rel="apple-touch-icon" href="play/apple-touch-icon.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0b0b10;--card:#16161f;--card2:#1e1e2a;--txt:#fff;--mut:#b9b9c7;--red:#e50914;--yel:#ffb400}
+html,body{min-height:100%}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 4vw 40px;position:relative;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:url("play/icon-512.png") center/520px no-repeat;opacity:.14;filter:blur(2px) saturate(1.2);pointer-events:none}
+body::after{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 50% 30%,transparent 0,#0b0b10cc 65%,#0b0b10 100%);pointer-events:none}
+main{position:relative;z-index:1;width:min(1180px,100%);text-align:center}
+.logo{font-size:clamp(34px,6vw,58px);font-weight:900;letter-spacing:3px}
+.logo span{color:var(--red)}
+.logo small{display:block;font-size:clamp(11px,1.6vw,14px);letter-spacing:5px;color:var(--mut);font-weight:700;margin-top:4px}
+h1{font-size:clamp(26px,4.5vw,44px);font-weight:800;margin:26px 0 8px}
+.sub{color:var(--mut);font-size:clamp(15px,2vw,19px);margin-bottom:34px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;text-align:left}
+.tile{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;gap:10px;background:#16161f;border:2px solid #2a2a3a;border-radius:18px;padding:26px 22px;color:var(--txt);text-decoration:none;min-height:230px;transition:transform .15s,border-color .15s,box-shadow .15s;outline:none;text-shadow:0 2px 10px #000,0 1px 3px #000}
+.tile::after{content:"";position:absolute;inset:0;z-index:-2;background:var(--img) center/cover no-repeat;transition:transform .35s}
+.tile::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0b0b1059 0%,#0b0b10a6 46%,#0b0b10f2 100%),linear-gradient(160deg,var(--tint,transparent),transparent 62%)}
+.tile>*{position:relative}
+.tile .ico{font-size:44px;line-height:1;width:64px;height:64px;display:grid;place-items:center;background:#0b0b10b8;border:1px solid #ffffff38;border-radius:16px;backdrop-filter:blur(3px)}
+.tile h2{font-size:24px;font-weight:900;margin-top:auto}
+.tile p{color:#e8e8f2;font-size:15.5px;line-height:1.45}
+.tile .go{font-weight:800;color:var(--yel);font-size:15px}
+.tile.noticias{--img:url("assets/inicio/noticias.jpg");--tint:#e5091440}
+.tile.play{--img:url("assets/inicio/play.jpg");--tint:#e5091459;border-color:#8c1018}
+.tile.play .go{color:#ff7078}
+.tile.loja{--img:url("assets/inicio/loja.jpg");--tint:#ffb40038}
+.tile.achados{--img:url("assets/inicio/achados.jpg");--tint:#ff6a0038}
+.tile.canal{--img:url("assets/inicio/canal.jpg");--tint:#2f7bff33}
+.tile:hover,.tile:focus-visible{transform:translateY(-4px) scale(1.02);border-color:var(--yel);box-shadow:0 0 0 4px #ffb40055,0 18px 40px #000a}
+.tile:hover::after,.tile:focus-visible::after{transform:scale(1.08)}
+.tile:focus-visible{border-width:3px}
+footer{position:relative;z-index:1;margin-top:36px;color:var(--mut);font-size:14px;text-align:center}
+footer b{color:#fff}
+@media(max-width:640px){.tiles{grid-template-columns:1fr 1fr;gap:12px}.tile{min-height:200px;padding:18px 16px}.tile .ico{font-size:34px;width:52px;height:52px;border-radius:13px}.tile h2{font-size:19px}.tile p{font-size:13.5px}}
+@media(max-width:420px){.tiles{grid-template-columns:1fr}}
+</style></head>
+<body>
+<main>
+<div class="logo">MONARCK<span>.</span><small>GAMES • PLAY • LOJA</small></div>
+<h1>Pra onde você quer ir?</h1>
+<p class="sub">Escolha um caminho aí embaixo. É só clicar.</p>
+<nav class="tiles" aria-label="Escolha pra onde ir">
+<a class="tile noticias" href="index.html">
+<span class="ico" aria-hidden="true">📰</span>
+<h2>Notícias</h2>
+<p>Jogos e consoles em primeira mão: lançamentos, atualizações e ofertas, todo dia.</p>
+<span class="go">Ler as notícias →</span>
+</a>
+<a class="tile play" href="play/">
+<span class="ico" aria-hidden="true">▶</span>
+<h2>Play</h2>
+<p>Jogos, filmes, séries e animes grátis, tudo legal e num lugar só. Igual streaming.</p>
+<span class="go">Assistir e jogar →</span>
+</a>
+<a class="tile loja" href="shop/">
+<span class="ico" aria-hidden="true">🛒</span>
+<h2>Loja</h2>
+<p>Ofertas de games, informática e celular com preço bom, escolhidas a dedo.</p>
+<span class="go">Ver a loja →</span>
+</a>
+<a class="tile achados" href="achados.html">
+<span class="ico" aria-hidden="true">🔥</span>
+<h2>Achados</h2>
+<p>Os achados que mais vendem, separados por categoria pra você achar rapidinho.</p>
+<span class="go">Ver os achados →</span>
+</a>
+<a class="tile canal" href="https://www.youtube.com/@Monarck?sub_confirmation=1" target="_blank" rel="noopener">
+<span class="ico" aria-hidden="true">📺</span>
+<h2>Canal @Monarck</h2>
+<p>Battlefield 6 e os jogos do momento no YouTube. Vídeo novo seg, qua e sex às 19h.</p>
+<span class="go">Inscrever-se no canal →</span>
+</a>
+</nav>
+</main>
+<footer>Eu sou o <b>Monarck</b>, e te espero nos campos de batalha.</footer>
+<script>
+// Navegação por setas do controle/teclado entre os tiles
+const tiles=[...document.querySelectorAll('.tile')];
+function cols(){const y=tiles[0].offsetTop;let n=0;for(const t of tiles){if(t.offsetTop===y)n++;else break}return Math.max(n,1)}
+document.addEventListener('keydown',e=>{
+  const i=tiles.indexOf(document.activeElement);
+  if(i<0){if(['ArrowRight','ArrowLeft','ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();tiles[0].focus()}return}
+  const c=cols();let j=null;
+  if(e.key==='ArrowRight')j=Math.min(i+1,tiles.length-1);
+  else if(e.key==='ArrowLeft')j=Math.max(i-1,0);
+  else if(e.key==='ArrowDown')j=Math.min(i+c,tiles.length-1);
+  else if(e.key==='ArrowUp')j=Math.max(i-c,0);
+  if(j!==null){e.preventDefault();tiles[j].focus()}
+});
+tiles[0].focus({preventScroll:true});
+</script>
+</body></html>
