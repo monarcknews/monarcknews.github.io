@@ -96,158 +96,152 @@ footer b{color:#fff}
 </main>
 <footer>Eu sou o <b>Monarck</b>, e te espero nos campos de batalha.</footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="assets/auth.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const codigoUrl = (params.get("codigo") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
 const VALIDADE_MS = 10 * 60 * 1000;
-let sb = null, poll = null, relogio = null, codigoAtual = "";
+const SB_URL = "https://zckmfyqrjtakooruohdg.supabase.co";
+const SB_KEY = "sb_publishable_N_uFgBzq7dOzq4YT0IsuSQ_eSDPijHf";
+let poll = null, relogio = null, codigoAtual = "";
 
-function mostrar(id) {
-  ["modo-tv", "modo-celular", "modo-ok"].forEach(m => $(m).classList.toggle("hidden", m !== id));
+function mostrar(id){["modo-tv","modo-celular","modo-ok"].forEach(m=>$(m).classList.toggle("hidden",m!==id));}
+async function api(path, opts){
+  const ctrl = new AbortController();
+  const t = setTimeout(()=>ctrl.abort(), 10000);
+  try{
+    const r = await fetch(SB_URL+path, Object.assign({}, opts, {
+      signal: ctrl.signal,
+      headers: Object.assign({"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}, (opts&&opts.headers)||{})
+    }));
+    const txt = await r.text();
+    let data=null; try{data=txt?JSON.parse(txt):null;}catch(e){}
+    if(!r.ok) throw new Error((data&&(data.message||data.msg||data.error_description||data.error))||("Erro "+r.status));
+    return data;
+  } finally { clearTimeout(t); }
 }
-function tabelaFaltando(error) {
-  const t = ((error && (error.code + " " + error.message)) || "").toLowerCase();
-  return t.includes("tv_sessions") || t.includes("42p01") || t.includes("pgrst205") || t.includes("schema cache");
+function erroTV(msg){
+  $("status-tv").className="status erro";
+  $("status-tv").textContent=msg;
+  $("btn-novo").classList.remove("hidden");
 }
-const MSG_LIGANDO = "O login por QR ainda está sendo ligado. Tenta de novo daqui a pouco ou entra com e-mail e senha.";
-
-/* ---------- MODO TV ---------- */
-function gerarCodigo() {
-  const letras = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // sem I, L, O, 0, 1 pra não confundir
-  let c = "";
-  const buf = new Uint32Array(8);
-  crypto.getRandomValues(buf);
-  buf.forEach(n => c += letras[n % letras.length]);
-  return c;
+function gerarCodigo(){
+  const letras="ABCDEFGHJKMNPQRSTUVWXYZ23456789"; let c="";
+  const buf=new Uint32Array(8); crypto.getRandomValues(buf);
+  buf.forEach(n=>c+=letras[n%letras.length]); return c;
 }
-async function iniciarTV() {
-  mostrar("modo-tv");
-  clearInterval(poll); clearInterval(relogio);
+async function iniciarTV(){
+  mostrar("modo-tv"); clearInterval(poll); clearInterval(relogio);
   $("btn-novo").classList.add("hidden");
-  $("status-tv").className = "status";
-  $("status-tv").textContent = "Gerando seu código…";
-  codigoAtual = gerarCodigo();
-  $("codigo-tv").textContent = codigoAtual.slice(0, 4) + " " + codigoAtual.slice(4);
-  const link = "https://monarcknews.github.io/entrar.html?codigo=" + codigoAtual;
-  $("qr").innerHTML = "";
-  try { new QRCode($("qr"), { text: link, width: 240, height: 240, correctLevel: QRCode.CorrectLevel.M }); }
-  catch (e) { $("qr").innerHTML = "<p style='color:#111;padding:20px;font-weight:700'>" + link + "</p>"; }
-
-  const { error } = await sb.from("tv_sessions").insert({ codigo: codigoAtual, status: "aguardando" });
-  if (error) {
-    console.warn("tv_sessions:", error);
-    $("status-tv").className = "status erro";
-    $("status-tv").textContent = tabelaFaltando(error) ? MSG_LIGANDO : "Não deu pra gerar o código agora. Confere a internet e tenta de novo.";
-    $("btn-novo").classList.remove("hidden");
+  $("status-tv").className="status"; $("status-tv").textContent="Gerando seu código…";
+  codigoAtual=gerarCodigo();
+  $("codigo-tv").textContent=codigoAtual.slice(0,4)+" "+codigoAtual.slice(4);
+  const link="https://monarcknews.github.io/entrar.html?codigo="+codigoAtual;
+  $("qr").innerHTML='<img width="240" height="240" alt="QR code pra entrar" src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=0&data='+encodeURIComponent(link)+'" onerror="this.outerHTML=\'<p style=color:#111;padding:20px;font-weight:700>monarcknews.github.io/entrar.html</p>\'">';
+  try{
+    await api("/rest/v1/tv_sessions",{method:"POST",headers:{"Prefer":"return=minimal"},body:JSON.stringify({codigo:codigoAtual,status:"aguardando"})});
+  }catch(e){
+    console.warn(e);
+    erroTV("Não deu pra gerar o código agora. Confere a internet e toca em tentar de novo.");
     return;
   }
-  $("status-tv").textContent = "Esperando você ler o código com o celular…";
-  const fim = Date.now() + VALIDADE_MS;
-  relogio = setInterval(() => {
-    const falta = Math.max(0, fim - Date.now());
-    const m = Math.floor(falta / 60000), s = String(Math.floor(falta % 60000 / 1000)).padStart(2, "0");
-    $("tempo").textContent = falta > 0 ? `O código vale por mais ${m}:${s}.` : "Esse código venceu.";
-    if (falta <= 0) {
-      clearInterval(relogio); clearInterval(poll);
-      $("status-tv").className = "status erro";
-      $("status-tv").textContent = "O código venceu. Gera um novo aí embaixo.";
-      $("btn-novo").classList.remove("hidden");
-    }
-  }, 500);
-  poll = setInterval(async () => {
-    const { data } = await sb.from("tv_sessions").select("status,user_email").eq("codigo", codigoAtual).maybeSingle();
-    if (data && data.status === "aprovado") {
-      clearInterval(poll); clearInterval(relogio);
-      if (data.user_email) localStorage.setItem("monarck-tv-email", data.user_email);
-      $("ok-texto").textContent = "Conta liberada" + (data.user_email ? " (" + data.user_email + ")" : "") + ". Bora pro combate!";
-      mostrar("modo-ok");
-    }
-  }, 2500);
+  $("status-tv").textContent="Esperando você ler o código com o celular…";
+  const fim=Date.now()+VALIDADE_MS;
+  relogio=setInterval(()=>{
+    const falta=Math.max(0,fim-Date.now());
+    const m=Math.floor(falta/60000), s=String(Math.floor(falta%60000/1000)).padStart(2,"0");
+    $("tempo").textContent=falta>0?("O código vale por mais "+m+":"+s+"."):"Esse código venceu.";
+    if(falta<=0){clearInterval(relogio);clearInterval(poll);erroTV("O código venceu. Gera um novo aí embaixo.");}
+  },500);
+  poll=setInterval(async()=>{
+    try{
+      const rows=await api("/rest/v1/tv_sessions?codigo=eq."+codigoAtual+"&select=status,user_email");
+      const d=rows&&rows[0];
+      if(d&&d.status==="aprovado"){
+        clearInterval(poll);clearInterval(relogio);
+        if(d.user_email)localStorage.setItem("monarck-tv-email",d.user_email);
+        $("ok-texto").textContent="Conta liberada"+(d.user_email?" ("+d.user_email+")":"")+". Bora pro combate!";
+        mostrar("modo-ok");
+      }
+    }catch(e){console.warn(e);}
+  },2500);
 }
-$("btn-novo").onclick = iniciarTV;
+$("btn-novo").onclick=iniciarTV;
 
-/* ---------- MODO CELULAR ---------- */
-async function aprovarTV(email) {
-  const { data, error } = await sb.from("tv_sessions")
-    .update({ status: "aprovado", user_email: email })
-    .eq("codigo", codigoUrl).eq("status", "aguardando")
-    .select("codigo");
-  if (error || !data || !data.length) {
-    console.warn("tv_sessions:", error);
-    $("status-cel").className = "status erro";
-    $("status-cel").textContent = tabelaFaltando(error) ? MSG_LIGANDO
-      : "Esse código não vale mais (pode ter vencido). Gera um novo na TV e lê de novo.";
+async function aprovarTV(email){
+  try{
+    const rows=await api("/rest/v1/tv_sessions?codigo=eq."+codigoUrl+"&status=eq.aguardando",{
+      method:"PATCH",headers:{"Prefer":"return=representation"},
+      body:JSON.stringify({status:"aprovado",user_email:email})});
+    if(!rows||!rows.length) throw new Error("vencido");
+  }catch(e){
+    $("status-cel").className="status erro";
+    $("status-cel").textContent="Esse código não vale mais (pode ter vencido). Gera um novo na TV e lê de novo.";
     return false;
   }
-  $("ok-texto").textContent = "TV liberada! Pode olhar pra tela da TV que já entrou.";
-  mostrar("modo-ok");
-  return true;
+  $("ok-texto").textContent="TV liberada! Pode olhar pra tela da TV que já entrou.";
+  mostrar("modo-ok"); return true;
 }
-async function iniciarCelular() {
+async function iniciarCelular(){
   mostrar("modo-celular");
-  const { data, error } = await sb.from("tv_sessions").select("status,created_at").eq("codigo", codigoUrl).maybeSingle();
-  if (error && tabelaFaltando(error)) {
-    $("status-cel").className = "status erro";
-    $("status-cel").textContent = MSG_LIGANDO;
-    return;
-  }
-  if (!data || data.status !== "aguardando" || Date.now() - new Date(data.created_at).getTime() > VALIDADE_MS) {
-    $("status-cel").className = "status erro";
-    $("status-cel").textContent = "Esse código não vale mais (pode ter vencido). Gera um novo na TV e lê de novo.";
-    $("cel-forms").classList.add("hidden");
-    return;
-  }
-  const { data: { user } } = await sb.auth.getUser();
-  if (user) {
-    $("cel-forms").classList.add("hidden");
-    $("cel-aprovar").classList.remove("hidden");
-    $("cel-logado-como").textContent = "Você já tá dentro como " + user.email + ". É só liberar:";
-    $("btn-aprovar").onclick = () => aprovarTV(user.email);
+  $("status-cel").className="status"; $("status-cel").textContent="Conferindo o código…";
+  try{
+    const rows=await api("/rest/v1/tv_sessions?codigo=eq."+codigoUrl+"&select=status,created_at");
+    const d=rows&&rows[0];
+    if(!d||d.status!=="aguardando"||Date.now()-new Date(d.created_at).getTime()>VALIDADE_MS){
+      $("status-cel").className="status erro";
+      $("status-cel").textContent="Esse código não vale mais (pode ter vencido). Gera um novo na TV e lê de novo.";
+      $("cel-forms").classList.add("hidden"); return;
+    }
+    $("status-cel").textContent="";
+    const salvo=localStorage.getItem("monarck-tv-email");
+    if(salvo){
+      $("cel-forms").classList.add("hidden");
+      $("cel-aprovar").classList.remove("hidden");
+      $("cel-logado-como").textContent="Você já tá dentro como "+salvo+". É só liberar:";
+      $("btn-aprovar").onclick=()=>aprovarTV(salvo);
+    }
+  }catch(e){
+    $("status-cel").className="status erro";
+    $("status-cel").textContent="Não deu pra conferir o código. Confere a internet e lê o QR de novo.";
   }
 }
-document.querySelectorAll(".tab").forEach(tab => tab.onclick = () => {
-  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t === tab));
-  $("form-entrar").classList.toggle("hidden", tab.dataset.aba !== "entrar");
-  $("form-criar").classList.toggle("hidden", tab.dataset.aba !== "criar");
+document.querySelectorAll(".tab").forEach(tab=>tab.onclick=()=>{
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t===tab));
+  $("form-entrar").classList.toggle("hidden",tab.dataset.aba!=="entrar");
+  $("form-criar").classList.toggle("hidden",tab.dataset.aba!=="criar");
 });
-$("form-entrar").onsubmit = async e => {
+$("form-entrar").onsubmit=async e=>{
   e.preventDefault();
-  $("status-cel").className = "status"; $("status-cel").textContent = "Entrando…";
-  const email = $("entrar-email").value.trim();
-  const { error } = await sb.auth.signInWithPassword({ email, password: $("entrar-senha").value });
-  if (error) { $("status-cel").className = "status erro"; $("status-cel").textContent = "Não deu pra entrar: confira e-mail e senha."; return; }
-  aprovarTV(email);
+  $("status-cel").className="status"; $("status-cel").textContent="Entrando…";
+  const email=$("entrar-email").value.trim();
+  try{
+    await api("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email:email,password:$("entrar-senha").value})});
+    localStorage.setItem("monarck-tv-email",email);
+    aprovarTV(email);
+  }catch(err){
+    $("status-cel").className="status erro";
+    $("status-cel").textContent="Não deu pra entrar: confira e-mail e senha.";
+  }
 };
-$("form-criar").onsubmit = async e => {
+$("form-criar").onsubmit=async e=>{
   e.preventDefault();
-  $("status-cel").className = "status"; $("status-cel").textContent = "Criando sua conta…";
-  const email = $("criar-email").value.trim();
-  const { data, error } = await sb.auth.signUp({
-    email, password: $("criar-senha").value,
-    options: { data: { full_name: $("criar-nome").value.trim() } }
-  });
-  if (error) { $("status-cel").className = "status erro"; $("status-cel").textContent = "Não deu pra criar a conta: " + error.message; return; }
-  if (!data.session) {
-    $("status-cel").className = "status erro";
-    $("status-cel").textContent = "Conta criada! Confirme pelo e-mail que a gente te mandou, depois leia o QR da TV de novo.";
-    return;
+  $("status-cel").className="status"; $("status-cel").textContent="Criando sua conta…";
+  const email=$("criar-email").value.trim();
+  try{
+    const d=await api("/auth/v1/signup",{method:"POST",body:JSON.stringify({email:email,password:$("criar-senha").value,data:{full_name:$("criar-nome").value.trim()}})});
+    if(!d||!d.access_token){
+      $("status-cel").className="status erro";
+      $("status-cel").textContent="Conta criada! Confirme pelo e-mail que a gente te mandou, depois leia o QR da TV de novo.";
+      return;
+    }
+    localStorage.setItem("monarck-tv-email",email);
+    aprovarTV(email);
+  }catch(err){
+    $("status-cel").className="status erro";
+    $("status-cel").textContent="Não deu pra criar a conta: "+err.message;
   }
-  aprovarTV(email);
 };
-
-/* ---------- Começo ---------- */
-(async () => {
-  sb = await window.MonarckAuth.client().catch(() => null);
-  if (!sb) {
-    mostrar("modo-tv");
-    $("status-tv").className = "status erro";
-    $("status-tv").textContent = MSG_LIGANDO;
-    return;
-  }
-  if (codigoUrl) iniciarCelular(); else iniciarTV();
-})();
+if(codigoUrl) iniciarCelular(); else iniciarTV();
 </script>
 </body></html>
