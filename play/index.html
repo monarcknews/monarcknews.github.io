@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monarck Play — jogos grátis, filmes, séries e animes legais</title>
+<meta name="description" content="Monarck Play: jogos grátis pra resgatar, filmes e séries grátis em fontes oficiais, animes oficiais e vídeos do canal @Monarck. Tudo legal, num lugar só.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23ffb400'/><text x='50' y='72' font-size='64' font-weight='900' text-anchor='middle' font-family='Arial'>M</text></svg>">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0b0b10;--card:#17171f;--txt:#f5f5f7;--mut:#a7a7b3;--yel:#ffb400;--red:#e50914}
+body{background:var(--bg);color:var(--txt);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}
+header{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:18px;padding:14px 4vw;background:linear-gradient(#000c,#0000)}
+.logo{font-size:26px;font-weight:900;letter-spacing:.5px}.logo b{color:var(--yel)}.logo span{color:var(--red)}
+nav{display:flex;gap:14px;font-size:14px;color:#ddd;flex-wrap:wrap}
+nav a:hover{color:var(--yel)}
+.sp{flex:1}
+.sub{background:var(--red);color:#fff;font-weight:700;padding:9px 16px;border-radius:6px;font-size:14px;white-space:nowrap}
+.hero{min-height:82vh;display:flex;align-items:flex-end;padding:110px 4vw 60px;background:linear-gradient(90deg,#000e 20%,#0003),linear-gradient(#0000 55%,var(--bg)),url('https://img.youtube.com/vi/1PQOL3n0cr4/maxresdefault.jpg') center/cover}
+.hero .k{color:var(--yel);font-weight:800;letter-spacing:2px;font-size:13px}
+.hero h1{font-size:clamp(34px,6vw,68px);line-height:1.02;max-width:720px;margin:10px 0}
+.hero p{color:#e8e8ee;max-width:560px;font-size:17px;line-height:1.45}
+.btns{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.play{background:#fff;color:#000;font-weight:800;padding:13px 28px;border-radius:6px;font-size:17px;border:0;cursor:pointer}
+.info{background:#6d6d6eb3;color:#fff;font-weight:700;padding:13px 24px;border-radius:6px;font-size:17px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:6px 4vw 2px}
+.tools input{background:#1c1c26;border:1px solid #333;color:#fff;border-radius:6px;padding:11px 14px;font-size:15px;min-width:min(320px,80vw)}
+.chip{background:#23232f;color:#eee;border:1px solid #38384a;padding:9px 15px;border-radius:999px;cursor:pointer;font-size:14px}
+.chip.on{background:var(--yel);color:#000;font-weight:800;border-color:var(--yel)}
+.row{padding:26px 0 4px}
+.row h2{font-size:21px;padding:0 4vw 12px}.row h2 i{color:var(--yel);font-style:normal}
+.row p.sub2{color:var(--mut);font-size:14px;padding:0 4vw 12px;margin-top:-6px}
+.track{display:flex;gap:12px;overflow-x:auto;padding:4px 4vw 18px;scrollbar-width:thin}
+.card{flex:0 0 264px;background:var(--card);border-radius:10px;overflow:hidden;cursor:pointer;transition:transform .18s}
+.card:hover{transform:scale(1.04)}
+.card .cov{height:148px;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:10px;position:relative}
+.card .cov .big{font-size:24px;font-weight:900;text-shadow:0 2px 10px #000;line-height:1.05}
+.tag{position:absolute;top:10px;left:10px;background:var(--yel);color:#000;font-size:11px;font-weight:900;padding:4px 8px;border-radius:4px;text-transform:uppercase}
+.tag.red{background:var(--red);color:#fff}
+.card .bd{padding:12px 14px 15px}
+.card h3{font-size:15px;line-height:1.3}
+.card p{color:var(--mut);font-size:13px;line-height:1.4;margin-top:6px}
+.card .go{color:var(--yel);font-size:13px;font-weight:800;margin-top:10px}
+.empty{display:none;color:var(--mut);padding:30px 4vw;font-size:16px}
+footer{padding:44px 4vw 60px;color:var(--mut);font-size:14px;line-height:1.6;border-top:1px solid #222;margin-top:36px}
+footer b{color:#fff}
+.modal{display:none;position:fixed;inset:0;background:#000d;z-index:99;align-items:center;justify-content:center;padding:18px}
+.modal.open{display:flex}
+.modal .box{width:min(920px,100%);background:#111;border-radius:12px;overflow:hidden}
+.modal iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.modal .bar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.modal button{background:#2a2a36;color:#fff;border:0;border-radius:6px;padding:8px 14px;cursor:pointer;font-size:15px}
+@media(max-width:640px){nav{display:none}.card{flex-basis:210px}.hero{min-height:70vh}}
+</style></head>
+<body>
+<header>
+<a class="logo" href="../index.html"><b>MONARCK</b> <span>PLAY</span></a>
+<nav>
+<a href="#jogos">Jogos grátis</a><a href="#filmes">Filmes e séries</a><a href="#animes">Animes</a>
+<a href="#trailers">Trailers</a><a href="#canal">Canal @Monarck</a><a href="../index.html">Monarck News</a>
+</nav><div class="sp"></div>
+<a class="sub" href="https://www.youtube.com/@Monarck?sub_confirmation=1" target="_blank" rel="noopener">▶ Inscrever-se</a>
+</header>
+
+<section class="hero">
+<div>
+<p class="k">DESTAQUE DO DIA • BATTLEFIELD 6</p>
+<h1>As 12 recompensas do evento foram reveladas!</h1>
+<p>Evento É Tempo de Batalha até 4 de janeiro: um desafio por dia, 12 recompensas grátis. Assiste o Short e corre pegar a sua.</p>
+<div class="btns">
+<button class="play" onclick="openVideo('1PQOL3n0cr4','As 12 recompensas do evento do BF6')">▶ Assistir</button>
+<a class="info" href="../posts/evento-e-tempo-de-batalha.html">ⓘ Sobre o evento</a>
+</div>
+</div>
+</section>
+
+<div class="tools">
+<input id="busca" type="search" placeholder="Buscar jogo, filme, anime, vídeo...">
+<button class="chip on" data-f="tudo">Tudo</button>
+<button class="chip" data-f="jogos">Jogos grátis</button>
+<button class="chip" data-f="filmes">Filmes e séries</button>
+<button class="chip" data-f="animes">Animes</button>
+<button class="chip" data-f="trailers">Trailers</button>
+<button class="chip" data-f="canal">Canal</button>
+</div>
+<p class="empty" id="vazio">Nada achado com esse nome. Tenta outra palavra.</p>
+<main id="rows"></main>
+
+<footer>
+<p><b>MONARCK PLAY</b> — tudo aqui é grátis e legal. Jogo grátis você resgata na loja oficial (Steam e Epic). Filme, série e anime você assiste na fonte oficial de cada um (Pluto TV, YouTube e outros), sem pirataria e sem baixar nada.</p>
+<p style="margin-top:10px">Eu sou o Monarck, e te espero nos campos de batalha. • <a href="../index.html" style="color:var(--yel)">Monarck News</a> • <a href="https://www.youtube.com/@Monarck" target="_blank" rel="noopener" style="color:var(--yel)">YouTube @Monarck</a></p>
+</footer>
+
+<div class="modal" id="modal"><div class="box">
+<div class="bar"><b id="mtitle"></b><button onclick="closeVideo()">✕ Fechar</button></div>
+<iframe id="mframe" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Vídeo do canal Monarck"></iframe>
+</div></div>
+
+<script>
+const steamCapsule=id=>`https://cdn.akamai.steamstatic.com/steam/apps/${id}/header.jpg`;
+const yt=id=>`https://img.youtube.com/vi/${id}/hqdefault.jpg`;
+const grad=(a,b)=>`linear-gradient(135deg,${a},${b})`;
+const DATA=[
+{sec:'jogos',titulo:'🎮 Jogos <i>grátis</i> pra resgatar',sub:'Resgata na loja oficial e o jogo fica seu pra sempre. Sem baixar agora, sem pagar nada.',items:[
+{t:'Fortune Seller — Epic, só até hoje 13h!',d:'Jogo misterioso de Natal da Epic. Resgata antes das 13h de hoje (24/12) que depois troca.',tag:'Só hoje',img:grad('#3b1054','#12041f'),big:'Fortune<br>Seller',url:'https://store.epicgames.com/pt-BR/free-games',go:'Resgatar na Epic →'},
+{t:'Jogo misterioso da Epic — todo dia um novo',d:'Até o fim do ano a Epic dá um jogo grátis por dia, troca às 13h. Volta aqui todo dia.',tag:'Todo dia',img:grad('#0b3d91','#04122e'),big:'Jogo do<br>dia Epic',url:'https://store.epicgames.com/pt-BR/free-games',go:'Ver o de hoje →'},
+{t:'Escape Initiative — Steam',d:'Plataforma de precisão com robô e laser. Resgatado hoje pelo Monarck antes de virar pago.',tag:'Steam',img:steamCapsule(1282110),url:'https://store.steampowered.com/app/1282110/Escape_Initiative/',go:'Ver na Steam →'},
+{t:'Farmer Pug Dash — Steam',d:'Corrida fofa na fazenda com o cachorro pug. Também resgatado hoje antes de virar pago.',tag:'Steam',img:steamCapsule(1221830),url:'https://store.steampowered.com/app/1221830/Farmer_Pug_Dash/',go:'Ver na Steam →'},
+{t:'Alderun — grátis na Steam',d:'Um dos jogos grátis novos da Steam, já na biblioteca do Monarck.',tag:'Grátis',img:grad('#14532d','#052e16'),big:'Alderun',url:'https://store.steampowered.com/search/?term=Alderun',go:'Pegar na Steam →'},
+{t:'Ascenfell — grátis na Steam',d:'Outro grátis novo da Steam, já garantido na biblioteca.',tag:'Grátis',img:grad('#7c2d12','#431407'),big:'Ascenfell',url:'https://store.steampowered.com/search/?term=Ascenfell',go:'Pegar na Steam →'},
+{t:'Mais jogos grátis na Steam',d:'A Steam tem uma prateleira só de jogos grátis pra jogar. Confere os mais jogados.',tag:'Steam',img:grad('#1b2838','#0a1018'),big:'Grátis<br>na Steam',url:'https://store.steampowered.com/genre/Free%20to%20Play/',go:'Explorar →'},
+]},
+{sec:'filmes',titulo:'🍿 Filmes e séries <i>grátis e legais</i>',sub:'Fontes oficiais, grátis com anúncios. Você assiste no site de cada serviço — nada pirata aqui.',items:[
+{t:'Pluto TV — filmes, séries e canais ao vivo',d:'O mais completo dos grátis: canais de ação, comédia, terror e filmes pra escolher. Sem cadastro.',tag:'Grátis',img:grad('#000','#3b0764'),big:'Pluto TV',url:'https://pluto.tv/br/',go:'Assistir agora →'},
+{t:'Mercado Play — filmes e séries grátis',d:'Dentro do Mercado Livre: filme e série grátis com anúncios, muito dublado.',tag:'Grátis',img:grad('#f7d117','#b45309'),big:'Mercado<br>Play',url:'https://play.mercadolivre.com.br/',go:'Assistir agora →'},
+{t:'YouTube — filmes completos grátis',d:'Filmes inteiros liberados pelos donos dos direitos, grátis com anúncios. Confira se está grátis antes do play.',tag:'Oficial',img:grad('#7f1d1d','#450a0a'),big:'Filmes no<br>YouTube',url:'https://www.youtube.com/feed/storefront',go:'Ver catálogo →'},
+{t:'Tela Brasil — cinema brasileiro grátis',d:'Streaming público do Ministério da Cultura: filmes e documentários brasileiros, sem anúncios, com conta gov.br.',tag:'Sem anúncio',img:grad('#14532d','#052e16'),big:'Tela<br>Brasil',url:'https://telabrasil.cultura.gov.br/',go:'Assistir agora →'},
+{t:'Plex — filmes e canais grátis',d:'Filmes, séries e canais ao vivo grátis com anúncios, direto no navegador.',tag:'Grátis',img:grad('#92400e','#451a03'),big:'Plex',url:'https://watch.plex.tv/',go:'Assistir agora →'},
+{t:'NetMovies — filmes dublados grátis',d:'Catálogo grátis com anúncios, forte em filme dublado pra ver com a família.',tag:'Grátis',img:grad('#0c4a6e','#082f49'),big:'NetMovies',url:'https://www.netmovies.com.br/',go:'Assistir agora →'},
+]},
+{sec:'animes',titulo:'⛩️ Animes <i>oficiais e grátis</i>',sub:'Episódios nos canais oficiais no YouTube. O catálogo muda e alguns só abrem em certos países — confere no canal.',items:[
+{t:'Muse Brasil — anime oficial no YouTube',d:'Canal oficial com episódios grátis e legendados. Procura a série que você quer nas playlists.',tag:'Oficial',img:grad('#831843','#500724'),big:'Muse<br>Brasil',url:'https://www.youtube.com/results?search_query=Muse+Brasil+anime+oficial',go:'Ver episódios →'},
+{t:'Ani-One Brasil — anime oficial no YouTube',d:'Outro canal oficial de anime grátis no YouTube, com séries completas em playlists.',tag:'Oficial',img:grad('#164e63','#083344'),big:'Ani-One<br>Brasil',url:'https://www.youtube.com/results?search_query=Ani-One+Brasil+anime',go:'Ver episódios →'},
+{t:'Crunchyroll no YouTube — episódios e maratonas',d:'Canal oficial da Crunchyroll: primeiros episódios, maratonas e trailers grátis.',tag:'Oficial',img:grad('#9a3412','#431407'),big:'Crunchyroll',url:'https://www.youtube.com/results?search_query=Crunchyroll+oficial+episodio',go:'Ver no YouTube →'},
+{t:'Pokémon oficial — episódios grátis',d:'Episódios e desenhos do Pokémon nos canais oficiais, pra criançada e pros nostálgicos.',tag:'Oficial',img:grad('#a16207','#713f12'),big:'Pokémon',url:'https://www.youtube.com/results?search_query=Pokemon+oficial+episodio+completo',go:'Ver episódios →'},
+{t:'GundamInfo — Gundam oficial grátis',d:'Canal oficial do Gundam com episódios e filmes liberados de graça em temporadas.',tag:'Oficial',img:grad('#1e3a8a','#172554'),big:'Gundam',url:'https://www.youtube.com/results?search_query=GundamInfo+oficial',go:'Ver episódios →'},
+]},
+{sec:'trailers',titulo:'🚀 Trailers e <i>lançamentos</i>',sub:'O que vem aí nos games, direto das postagens do Monarck News.',items:[
+{t:'Ananta, o “GTA anime” grátis — 15/01',d:'Cidade grande pra explorar, grátis no PS5, PC e celular no mesmo dia.',tag:'Grátis',img:grad('#6d28d9','#2e1065'),big:'Ananta<br>15/01',url:'../posts/ananta-gratis-15-janeiro.html',go:'Ler no News →'},
+{t:'Metro 2039 — 04/02, dublado',d:'O jogo de tiro que abre 2027, com dublagem em português.',tag:'Lançamento',img:grad('#374151','#111827'),big:'Metro<br>2039',url:'../posts/metro-2039-4-fevereiro.html',go:'Ler no News →'},
+{t:'Tomb Raider: Legacy of Atlantis — 12/02',d:'Remake do clássico de 1996, em tudo quanto é console e PC.',tag:'Lançamento',img:grad('#065f46','#022c22'),big:'Tomb<br>Raider',url:'../posts/tomb-raider-legacy-of-atlantis-12-fevereiro.html',go:'Ler no News →'},
+{t:'Persona 4 Revival — 18/02 no Game Pass',d:'Remake completo do clássico japonês, dia 1 no Game Pass.',tag:'Game Pass',img:grad('#b45309','#451a03'),big:'Persona 4<br>Revival',url:'../posts/persona-4-revival-18-fevereiro.html',go:'Ler no News →'},
+{t:'Fable — 23/02 em tudo',d:'Primeiro Fable no PlayStation, Game Pass no dia 1 e dublagem.',tag:'Game Pass',img:grad('#166534','#052e16'),big:'Fable<br>23/02',url:'../posts/fable-23-fevereiro.html',go:'Ler no News →'},
+{t:'Calendário 2027 — lançamentos datados',d:'Armatus, Forza Horizon 6 no PS5, Final Fantasy VII Revelation e mais.',tag:'Calendário',img:grad('#7c2d12','#431407'),big:'2027<br>Vem aí',url:'../posts/calendario-lancamentos-2027.html',go:'Ver datas →'},
+]},
+{sec:'canal',titulo:'▶ Vídeos do canal <i>@Monarck</i>',sub:'Vídeo novo seg/qua/sex às 19h e Shorts todo dia. Clica que toca aqui mesmo.',items:[
+{t:'As 12 recompensas do evento do BF6!',d:'Short novo: a lista completa do É Tempo de Batalha.',tag:'Short',img:yt('1PQOL3n0cr4'),video:'1PQOL3n0cr4',go:'▶ Assistir'},
+{t:'Os jogos mais vendidos da Steam no Brasil',d:'Short novo: jogo antigo dominando as vendas da semana.',tag:'Short',img:yt('7NcycTUd4HI'),video:'7NcycTUd4HI',go:'▶ Assistir'},
+{t:'GTA 6 engoliu COD e Fortnite?',d:'Short novo: os números do maior lançamento da história.',tag:'Short',img:yt('DG5hYbm52HQ'),video:'DG5hYbm52HQ',go:'▶ Assistir'},
+{t:'Como pegar a KARAMBIT e a MK1 rápido no BF6',d:'Guia completo das duas recompensas mais cobiçadas.',tag:'Guia',img:yt('58q4vAiMVOI'),video:'58q4vAiMVOI',go:'▶ Assistir'},
+{t:'A Operação Cartada Final VOLTOU!',d:'Sumiu por 8 dias por causa de bug e voltou. Vale a pena?',tag:'BF6',img:yt('KizkabETD_4'),video:'KizkabETD_4',go:'▶ Assistir'},
+{t:'MW4 com 30% OFF! Vale a pena?',d:'A oferta de fim de ano do Modern Warfare 4 na Steam.',tag:'Short',img:yt('6GpMLIdvFCs'),video:'6GpMLIdvFCs',go:'▶ Assistir'},
+{t:'VOLTEI! Começou o É Tempo de Batalha',d:'O Short do retorno do canal, com o evento de fim de ano.',tag:'Short',img:yt('VdbO79xjNlI'),video:'VdbO79xjNlI',go:'▶ Assistir'},
+{t:'O que mudou no Battlefield 6',d:'Temporada 5, mapas refeitos e o evento, explicado simples.',tag:'BF6',img:yt('qg67Cbmgiso'),video:'qg67Cbmgiso',go:'▶ Assistir'},
+]},
+];
+const rows=document.getElementById('rows');
+function card(it){
+ const bg=it.img.startsWith('http')?`background-image:linear-gradient(#0000 40%,#000a),url('${it.img}')`:`background:${it.img}`;
+ const click=it.video?`onclick="openVideo('${it.video}','${it.t.replace(/'/g,"")}')"`:'';
+ const inner=`<div class="cov" style="${bg}"><span class="tag${it.tag==='Só hoje'?' red':''}">${it.tag}</span>${it.big?`<span class="big">${it.big}</span>`:''}</div>
+ <div class="bd"><h3>${it.t}</h3><p>${it.d}</p><div class="go">${it.go}</div></div>`;
+ return it.video
+  ?`<article class="card" data-title="${it.t.toLowerCase()}" ${click}>${inner}</article>`
+  :`<article class="card" data-title="${it.t.toLowerCase()}"><a href="${it.url}" target="_blank" rel="noopener">${inner}</a></article>`;
+}
+rows.innerHTML=DATA.map(s=>`<section class="row" id="${s.sec}" data-sec="${s.sec}">
+<h2>${s.titulo}</h2><p class="sub2">${s.sub}</p>
+<div class="track">${s.items.map(card).join('')}</div></section>`).join('');
+let filtro='tudo';
+function aplicar(){
+ const q=document.getElementById('busca').value.trim().toLowerCase();let achou=false;
+ document.querySelectorAll('.row').forEach(r=>{
+  let vis=0;
+  r.querySelectorAll('.card').forEach(c=>{
+   const ok=(filtro==='tudo'||r.dataset.sec===filtro)&&(!q||c.dataset.title.includes(q));
+   c.style.display=ok?'':'none';if(ok)vis++;
+  });
+  r.style.display=vis?'':'none';if(vis)achou=true;
+ });
+ document.getElementById('vazio').style.display=achou?'none':'block';
+}
+document.getElementById('busca').addEventListener('input',aplicar);
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));
+ b.classList.add('on');filtro=b.dataset.f;aplicar();
+});
+function openVideo(id,title){
+ document.getElementById('mtitle').textContent=title;
+ document.getElementById('mframe').src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+ document.getElementById('modal').classList.add('open');
+}
+function closeVideo(){
+ document.getElementById('mframe').src='';
+ document.getElementById('modal').classList.remove('open');
+}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeVideo()});
+</script>
+</body></html>
