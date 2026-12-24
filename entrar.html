@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entrar | Monarck</title>
+<meta name="description" content="Entre na sua conta Monarck: na TV, leia o QR code com o celular e pronto, já tá dentro.">
+<meta name="theme-color" content="#0b0b10">
+<link rel="icon" href="play/icon-192.png">
+<link rel="apple-touch-icon" href="play/apple-touch-icon.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0b0b10;--panel:#16161f;--panel2:#1e1e2a;--line:#2a2a3a;--txt:#fff;--mut:#b9b9c7;--red:#e50914;--yel:#ffb400;--grn:#2ecc71}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 4vw 40px;position:relative;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:url("play/icon-512.png") center/520px no-repeat;opacity:.12;filter:blur(2px);pointer-events:none}
+main{position:relative;z-index:1;width:min(560px,100%);text-align:center}
+.logo{font-size:clamp(30px,6vw,46px);font-weight:900;letter-spacing:3px;text-decoration:none;color:#fff}
+.logo span{color:var(--red)}
+.logo small{display:block;font-size:12px;letter-spacing:5px;color:var(--mut);font-weight:700;margin-top:2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:30px 28px;margin-top:26px;text-align:center}
+h1{font-size:clamp(24px,4.5vw,34px);font-weight:900;margin-bottom:8px}
+h1 em{color:var(--yel);font-style:normal}
+.sub{color:var(--mut);font-size:16px;line-height:1.5;margin-bottom:22px}
+#qr{background:#fff;border-radius:16px;padding:16px;width:fit-content;margin:0 auto 18px;line-height:0}
+#qr img,#qr canvas{display:block}
+.codigo{font-size:clamp(34px,8vw,52px);font-weight:900;letter-spacing:8px;color:var(--yel);margin:6px 0 4px}
+.tempo{color:var(--mut);font-size:14px;margin-bottom:16px}
+.status{font-size:16px;font-weight:700;min-height:24px}
+.status.ok{color:var(--grn)} .status.erro{color:#ff7a5c}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:999px;padding:14px 28px;font-weight:900;font-size:16px;cursor:pointer;text-decoration:none;width:100%}
+.btn.sec{background:var(--panel2);border:1px solid var(--line);color:#fff;margin-top:10px}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+label{display:block;text-align:left;font-weight:700;font-size:14px;margin-bottom:14px}
+input{width:100%;margin-top:6px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:#fff;padding:13px 14px;font-size:16px}
+input:focus{outline:2px solid var(--yel);border-color:transparent}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.tab{background:var(--panel2);color:var(--mut);border:1px solid var(--line);padding:12px;border-radius:10px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;cursor:pointer}
+.tab.on{background:var(--yel);color:#111;border-color:var(--yel)}
+.hidden{display:none!important}
+.links{margin-top:18px;color:var(--mut);font-size:15px}
+.links a{color:var(--yel);font-weight:700}
+footer{position:relative;z-index:1;margin-top:30px;color:var(--mut);font-size:14px;text-align:center}
+footer b{color:#fff}
+</style></head>
+<body>
+<main>
+<a class="logo" href="inicio.html">MONARCK<span>.</span><small>GAMES • PLAY • LOJA</small></a>
+
+<!-- MODO TV: mostra o QR e espera o celular aprovar -->
+<section class="card" id="modo-tv">
+<h1>Entrar na <em>TV</em></h1>
+<p class="sub">Aponte a câmera do celular pra esse código.<br>Leu, entrou. Sem digitar nada na TV.</p>
+<div id="qr" aria-label="QR code pra entrar"></div>
+<p class="sub" style="margin-bottom:0">Ou abra <b>monarcknews.github.io/entrar.html</b> no celular e digite o código:</p>
+<div class="codigo" id="codigo-tv">····</div>
+<p class="tempo" id="tempo">O código vale por 10 minutos.</p>
+<p class="status" id="status-tv" role="status">Gerando seu código…</p>
+<button class="btn sec hidden" id="btn-novo" type="button">Gerar código novo</button>
+<p class="links">Prefere digitar? <a href="login.html">Entrar com e-mail e senha</a></p>
+</section>
+
+<!-- MODO CELULAR: chegou pelo QR, faz login e libera a TV -->
+<section class="card hidden" id="modo-celular">
+<h1>Liberar a <em>TV</em></h1>
+<p class="sub">Entre na sua conta aqui no celular que a TV entra sozinha.</p>
+<div id="cel-aprovar" class="hidden">
+<p class="sub" id="cel-logado-como"></p>
+<button class="btn" id="btn-aprovar" type="button">▶ Liberar a TV</button>
+</div>
+<div id="cel-forms">
+<div class="tabs">
+<button class="tab on" data-aba="entrar" type="button">Entrar</button>
+<button class="tab" data-aba="criar" type="button">Criar conta</button>
+</div>
+<form id="form-entrar">
+<label>E-mail<input id="entrar-email" type="email" required autocomplete="email" placeholder="seu@email.com"></label>
+<label>Senha<input id="entrar-senha" type="password" required autocomplete="current-password" placeholder="Sua senha"></label>
+<button class="btn" type="submit">Entrar e liberar a TV</button>
+</form>
+<form id="form-criar" class="hidden">
+<label>Nome<input id="criar-nome" type="text" required autocomplete="name" placeholder="Como te chamam?"></label>
+<label>E-mail<input id="criar-email" type="email" required autocomplete="email" placeholder="seu@email.com"></label>
+<label>Senha<input id="criar-senha" type="password" required minlength="6" autocomplete="new-password" placeholder="Mínimo 6 caracteres"></label>
+<button class="btn" type="submit">Criar conta e liberar a TV</button>
+</form>
+</div>
+<p class="status" id="status-cel" role="status" style="margin-top:16px"></p>
+<p class="links"><a href="inicio.html">Voltar pra tela inicial</a></p>
+</section>
+
+<!-- SUCESSO -->
+<section class="card hidden" id="modo-ok">
+<h1>Pronto, você <em>entrou!</em> 🎉</h1>
+<p class="sub" id="ok-texto">Sua conta tá liberada neste aparelho.</p>
+<a class="btn" href="inicio.html">Ir pra tela inicial</a>
+<a class="btn sec" href="play/">▶ Abrir o Play</a>
+</section>
+</main>
+<footer>Eu sou o <b>Monarck</b>, e te espero nos campos de batalha.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="assets/auth.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const codigoUrl = (params.get("codigo") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+const VALIDADE_MS = 10 * 60 * 1000;
+let sb = null, poll = null, relogio = null, codigoAtual = "";
+
+function mostrar(id) {
+  ["modo-tv", "modo-celular", "modo-ok"].forEach(m => $(m).classList.toggle("hidden", m !== id));
+}
+function tabelaFaltando(error) {
+  const t = ((error && (error.code + " " + error.message)) || "").toLowerCase();
+  return t.includes("tv_sessions") || t.includes("42p01") || t.includes("pgrst205") || t.includes("schema cache");
+}
+const MSG_LIGANDO = "O login por QR ainda está sendo ligado. Tenta de novo daqui a pouco ou entra com e-mail e senha.";
+
+/* ---------- MODO TV ---------- */
+function gerarCodigo() {
+  const letras = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // sem I, L, O, 0, 1 pra não confundir
+  let c = "";
+  const buf = new Uint32Array(8);
+  crypto.getRandomValues(buf);
+  buf.forEach(n => c += letras[n % letras.length]);
+  return c;
+}
+async function iniciarTV() {
+  mostrar("modo-tv");
+  clearInterval(poll); clearInterval(relogio);
+  $("btn-novo").classList.add("hidden");
+  $("status-tv").className = "status";
+  $("status-tv").textContent = "Gerando seu código…";
+  codigoAtual = gerarCodigo();
+  $("codigo-tv").textContent = codigoAtual.slice(0, 4) + " " + codigoAtual.slice(4);
+  const link = "https://monarcknews.github.io/entrar.html?codigo=" + codigoAtual;
+  $("qr").innerHTML = "";
+  try { new QRCode($("qr"), { text: link, width: 240, height: 240, correctLevel: QRCode.CorrectLevel.M }); }
+  catch (e) { $("qr").innerHTML = "<p style='color:#111;padding:20px;font-weight:700'>" + link + "</p>"; }
+
+  const { error } = await sb.from("tv_sessions").insert({ codigo: codigoAtual, status: "aguardando" });
+  if (error) {
+    console.warn("tv_sessions:", error);
+    $("status-tv").className = "status erro";
+    $("status-tv").textContent = tabelaFaltando(error) ? MSG_LIGANDO : "Não deu pra gerar o código agora. Confere a internet e tenta de novo.";
+    $("btn-novo").classList.remove("hidden");
+    return;
+  }
+  $("status-tv").textContent = "Esperando você ler o código com o celular…";
+  const fim = Date.now() + VALIDADE_MS;
+  relogio = setInterval(() => {
+    const falta = Math.max(0, fim - Date.now());
+    const m = Math.floor(falta / 60000), s = String(Math.floor(falta % 60000 / 1000)).padStart(2, "0");
+    $("tempo").textContent = falta > 0 ? `O código vale por mais ${m}:${s}.` : "Esse código venceu.";
+    if (falta <= 0) {
+      clearInterval(relogio); clearInterval(poll);
+      $("status-tv").className = "status erro";
+      $("status-tv").textContent = "O código venceu. Gera um novo aí embaixo.";
+      $("btn-novo").classList.remove("hidden");
+    }
+  }, 500);
+  poll = setInterval(async () => {
+    const { data } = await sb.from("tv_sessions").select("status,user_email").eq("codigo", codigoAtual).maybeSingle();
+    if (data && data.status === "aprovado") {
+      clearInterval(poll); clearInterval(relogio);
+      if (data.user_email) localStorage.setItem("monarck-tv-email", data.user_email);
+      $("ok-texto").textContent = "Conta liberada" + (data.user_email ? " (" + data.user_email + ")" : "") + ". Bora pro combate!";
+      mostrar("modo-ok");
+    }
+  }, 2500);
+}
+$("btn-novo").onclick = iniciarTV;
+
+/* ---------- MODO CELULAR ---------- */
+async function aprovarTV(email) {
+  const { data, error } = await sb.from("tv_sessions")
+    .update({ status: "aprovado", user_email: email })
+    .eq("codigo", codigoUrl).eq("status", "aguardando")
+    .select("codigo");
+  if (error || !data || !data.length) {
+    console.warn("tv_sessions:", error);
+    $("status-cel").className = "status erro";
+    $("status-cel").textContent = tabelaFaltando(error) ? MSG_LIGANDO
+      : "Esse código não vale mais (pode ter vencido). Gera um novo na TV e lê de novo.";
+    return false;
+  }
+  $("ok-texto").textContent = "TV liberada! Pode olhar pra tela da TV que já entrou.";
+  mostrar("modo-ok");
+  return true;
+}
+async function iniciarCelular() {
+  mostrar("modo-celular");
+  const { data, error } = await sb.from("tv_sessions").select("status,created_at").eq("codigo", codigoUrl).maybeSingle();
+  if (error && tabelaFaltando(error)) {
+    $("status-cel").className = "status erro";
+    $("status-cel").textContent = MSG_LIGANDO;
+    return;
+  }
+  if (!data || data.status !== "aguardando" || Date.now() - new Date(data.created_at).getTime() > VALIDADE_MS) {
+    $("status-cel").className = "status erro";
+    $("status-cel").textContent = "Esse código não vale mais (pode ter vencido). Gera um novo na TV e lê de novo.";
+    $("cel-forms").classList.add("hidden");
+    return;
+  }
+  const { data: { user } } = await sb.auth.getUser();
+  if (user) {
+    $("cel-forms").classList.add("hidden");
+    $("cel-aprovar").classList.remove("hidden");
+    $("cel-logado-como").textContent = "Você já tá dentro como " + user.email + ". É só liberar:";
+    $("btn-aprovar").onclick = () => aprovarTV(user.email);
+  }
+}
+document.querySelectorAll(".tab").forEach(tab => tab.onclick = () => {
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t === tab));
+  $("form-entrar").classList.toggle("hidden", tab.dataset.aba !== "entrar");
+  $("form-criar").classList.toggle("hidden", tab.dataset.aba !== "criar");
+});
+$("form-entrar").onsubmit = async e => {
+  e.preventDefault();
+  $("status-cel").className = "status"; $("status-cel").textContent = "Entrando…";
+  const email = $("entrar-email").value.trim();
+  const { error } = await sb.auth.signInWithPassword({ email, password: $("entrar-senha").value });
+  if (error) { $("status-cel").className = "status erro"; $("status-cel").textContent = "Não deu pra entrar: confira e-mail e senha."; return; }
+  aprovarTV(email);
+};
+$("form-criar").onsubmit = async e => {
+  e.preventDefault();
+  $("status-cel").className = "status"; $("status-cel").textContent = "Criando sua conta…";
+  const email = $("criar-email").value.trim();
+  const { data, error } = await sb.auth.signUp({
+    email, password: $("criar-senha").value,
+    options: { data: { full_name: $("criar-nome").value.trim() } }
+  });
+  if (error) { $("status-cel").className = "status erro"; $("status-cel").textContent = "Não deu pra criar a conta: " + error.message; return; }
+  if (!data.session) {
+    $("status-cel").className = "status erro";
+    $("status-cel").textContent = "Conta criada! Confirme pelo e-mail que a gente te mandou, depois leia o QR da TV de novo.";
+    return;
+  }
+  aprovarTV(email);
+};
+
+/* ---------- Começo ---------- */
+(async () => {
+  sb = await window.MonarckAuth.client().catch(() => null);
+  if (!sb) {
+    mostrar("modo-tv");
+    $("status-tv").className = "status erro";
+    $("status-tv").textContent = MSG_LIGANDO;
+    return;
+  }
+  if (codigoUrl) iniciarCelular(); else iniciarTV();
+})();
+</script>
+</body></html>

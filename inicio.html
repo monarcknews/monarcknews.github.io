@@ -37,12 +37,15 @@ h1{font-size:clamp(26px,4.5vw,44px);font-weight:800;margin:26px 0 8px}
 .tile:hover,.tile:focus-visible{transform:translateY(-4px) scale(1.02);border-color:var(--yel);box-shadow:0 0 0 4px #ffb40055,0 18px 40px #000a}
 .tile:hover::after,.tile:focus-visible::after{transform:scale(1.08)}
 .tile:focus-visible{border-width:3px}
+.entrar-topo{position:absolute;top:20px;right:4vw;z-index:2;background:var(--red);color:#fff;font-weight:900;text-decoration:none;padding:11px 22px;border-radius:999px;font-size:15px;border:2px solid transparent}
+.entrar-topo:hover,.entrar-topo:focus-visible{border-color:var(--yel);box-shadow:0 0 0 4px #ffb40055;outline:none}
 footer{position:relative;z-index:1;margin-top:36px;color:var(--mut);font-size:14px;text-align:center}
 footer b{color:#fff}
 @media(max-width:640px){.tiles{grid-template-columns:1fr 1fr;gap:12px}.tile{min-height:200px;padding:18px 16px}.tile .ico{font-size:34px;width:52px;height:52px;border-radius:13px}.tile h2{font-size:19px}.tile p{font-size:13.5px}}
 @media(max-width:420px){.tiles{grid-template-columns:1fr}}
 </style></head>
 <body>
+<a class="entrar-topo" href="entrar.html">👤 Entrar</a>
 <main>
 <div class="logo">MONARCK<span>.</span><small>GAMES • PLAY • LOJA</small></div>
 <h1>Pra onde você quer ir?</h1>
